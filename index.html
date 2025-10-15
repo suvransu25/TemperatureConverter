@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #283e51, #485563);
+            font-family: Arial, sans-serif;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .box {
+            background-color: rgba(0, 0, 0, 0.4);
+            width: 340px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        input, select, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input, select {
+            color: #333;
+        }
+
+        button {
+            background-color: #008cba;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: #005f73;
+        }
+
+        #output {
+            margin-top: 18px;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Temperature Converter</h2>
+
+        <input type="number" id="tempValue" placeholder="Enter temperature value">
+
+        <select id="tempUnit">
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+            <option value="k">Kelvin</option>
+        </select>
+
+        <button onclick="convertTemp()">Convert</button>
+
+        <div id="output"></div>
+    </div>
+
+    <footer>
+        
+    </footer>
+
+    <script>
+        function convertTemp() {
+            const value = parseFloat(document.getElementById("tempValue").value);
+            const unit = document.getElementById("tempUnit").value;
+            const result = document.getElementById("output");
+
+            if (isNaN(value)) {
+                result.innerHTML = "Please enter a number!";
+                return;
+            }
+
+            let c, f, k;
+
+            if (unit === "c") {
+                c = value;
+                f = (value * 9/5) + 32;
+                k = value + 273.15;
+            } else if (unit === "f") {
+                f = value;
+                c = (value - 32) * 5/9;
+                k = c + 273.15;
+            } else {
+                k = value;
+                c = value - 273.15;
+                f = (c * 9/5) + 32;
+            }
+
+            result.innerHTML = `
+                <p>${value}° ${unit.toUpperCase()} equals:</p>
+                <p>${c.toFixed(2)} °C</p>
+                <p>${f.toFixed(2)} °F</p>
+                <p>${k.toFixed(2)} K</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
